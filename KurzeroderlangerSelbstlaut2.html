@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kurzer oder langer Selbstlaut 2</title>
+<meta name="claude:search" content="Sortierübung für die 2. Klasse. Die Kinder ziehen oder tippen Wörter in die Spalten kurzer Selbstlaut (Punkt) und langer Selbstlaut (Strich) und prüfen am Ende. Beim Prüfen erscheinen Silbenbögen.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&display=swap">
+<style>
+:root{--bg:#eef5fb;--paper:#fff;--ink:#17263a;--line:#9fb4cc;--kurz:#d9480f;--lang:#1864ab;--ok:#2b8a3e;--no:#c92a2a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a26;--paper:#1d2838;--ink:#f1f5fa;--line:#4d6079;--kurz:#ff922b;--lang:#74c0fc;--ok:#69db7c;--no:#ff8787;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a26;--paper:#1d2838;--ink:#f1f5fa;--line:#4d6079;--kurz:#ff922b;--lang:#74c0fc;--ok:#69db7c;--no:#ff8787;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1.25rem/1.4 Poppins,sans-serif;-webkit-user-select:none;user-select:none}
+main{max-width:52rem;margin:auto;padding:1rem}
+h1{font-size:1.6rem;font-weight:600;margin:0}
+p{margin:.3rem 0 .8rem}
+#pool{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;align-content:flex-start;min-height:4rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.col{background:var(--paper);border:4px solid var(--c);border-radius:1rem;padding:.6rem;text-align:center;cursor:pointer}
+h2{font-size:1.15rem;font-weight:600;margin:0;min-height:3.2rem}
+.sym{display:block;margin:.2rem auto .8rem;background:var(--c)}
+.dot{width:1.4rem;height:1.4rem;border-radius:50%}
+.dash{width:4rem;height:.6rem;margin-block:.6rem 1.2rem}
+.zone{display:flex;flex-direction:column;gap:.5rem;align-items:center;min-height:14rem}
+.card{font:500 1.5rem Poppins,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:.7rem;padding:.4rem .9rem;min-height:3.2rem;touch-action:none;cursor:grab}
+.card b{font-weight:800}
+.card i{font-style:normal;display:inline-block;position:relative;padding-bottom:.45em}
+.card i::after{content:"";position:absolute;left:1px;right:1px;bottom:0;height:.4em;border-bottom:3px solid;border-radius:0 0 50% 50%;visibility:hidden}
+.card.ok i::after,.card.no i::after{visibility:visible}
+.card.sel{outline:5px solid var(--ink)}
+.card.ghost{position:fixed;z-index:9;pointer-events:none;transform:translate(-50%,-50%)}
+.card.ok{border:4px solid var(--ok)}.card.ok::after{content:" ✓";color:var(--ok)}
+.card.no{border:4px dashed var(--no)}.card.no::after{content:" ✗";color:var(--no)}
+.bar{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;align-items:center;text-align:center}
+.bar button{font:600 1.3rem Poppins,sans-serif;padding:.7rem 1.6rem;border-radius:2rem;border:3px solid var(--ink);background:var(--ink);color:var(--paper)}
+.bar button.two{background:var(--paper);color:var(--ink)}
+.bar button:disabled{opacity:.35}
+#msg{width:100%;min-height:2rem;font-weight:600}
+svg.l{height:.74em;width:.3em;margin:0 .02em;vertical-align:baseline;overflow:visible;fill:none;stroke:currentColor;stroke-width:105}
+h1 svg.l,h2 svg.l{stroke-width:130}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<main>
+<h1>Kurzer oder langer Selbstlaut 2</h1>
+<p>Sprich das Wort. Ziehe es in die richtige Spalte. Du kannst auch zuerst das Wort und dann die Spalte antippen.</p>
+<div id="pool"></div>
+<div class="cols">
+<section class="col" style="--c:var(--kurz)" tabindex="0"><h2>kurzer Selbstlaut</h2><span class="sym dot"></span><div class="zone"></div></section>
+<section class="col" style="--c:var(--lang)" tabindex="0"><h2>langer Selbstlaut</h2><span class="sym dash"></span><div class="zone"></div></section>
+</div>
+<div class="bar"><div id="msg" role="status"></div><button id="check" disabled>Prüfen</button><button id="again" class="two">Neu starten</button></div>
+</main>
+<script>
+const kurz="Wol-ke Pin-sel Man-tel Lam-pe Kat-ze Tan-te Hun-de Bir-ne Bän-ke Stif-te".split(" ");
+const lang="Bro-te Kä-se Fe-der Schu-le Flö-te Na-se Do-se Bäu-me Rei-fen Au-to".split(" ");
+const $=s=>document.querySelector(s),pool=$("#pool"),check=$("#check"),msg=$("#msg");
+const zones=[...document.querySelectorAll(".zone")];
+let sel=null,drag=null,skip=false;
+// kleines l mit gebogenem Fuß
+const L='<svg class="l" viewBox="0 -740 300 740" aria-hidden="true"><path d="M90-740V-190Q90-50 215-50Q250-50 290-65"/></svg>';
+const curve=t=>t.replace(/l/g,L);
+document.querySelectorAll("h1,h2,p").forEach(e=>{const t=e.textContent;e.innerHTML='<span class="sr">'+t+'</span><span aria-hidden="true">'+curve(t)+'</span>'});
+
+function update(){
+  document.querySelectorAll(".card").forEach(c=>c.classList.remove("ok","no","sel"));
+  sel=null;
+  const rest=pool.children.length;
+  check.disabled=rest>0;
+  msg.textContent=rest?"Noch "+rest+(rest>1?" Wörter":" Wort"):"Alle Wörter sind sortiert. Tippe auf Prüfen.";
+  msg.innerHTML=curve(msg.textContent);
+}
+function move(card,target){
+  if(card.parentNode!==target){target.append(card);update()}
+  else{card.classList.remove("sel");sel=null}
+}
+function makeCard(w){
+  const c=document.createElement("button");
+  const word=w.replace("-","");
+  c.className="card";c.setAttribute("aria-label",word);c.dataset.k=kurz.includes(w)?0:1;
+  c.innerHTML=w.split("-").map((p,n)=>{
+    const m=n===0&&p.match(/äu|au|ei|[aeiouäöü]/i);
+    return "<i>"+(m?curve(p.slice(0,m.index))+"<b>"+m[0]+"</b>"+curve(p.slice(m.index+m[0].length)):curve(p))+"</i>";
+  }).join("");
+  c.onpointerdown=e=>{drag={c,x:e.clientX,y:e.clientY,g:null};c.setPointerCapture(e.pointerId)};
+  c.onpointermove=e=>{
+    if(!drag||drag.c!==c)return;
+    if(!drag.g&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){
+      drag.g=c.cloneNode(true);drag.g.classList.add("ghost");document.body.append(drag.g);c.style.opacity=.3;
+    }
+    if(drag.g){drag.g.style.left=e.clientX+"px";drag.g.style.top=e.clientY+"px"}
+  };
+  c.onpointerup=c.onpointercancel=e=>{
+    if(drag&&drag.g){
+      drag.g.remove();c.style.opacity="";skip=true;setTimeout(()=>skip=false,50);
+      const t=document.elementFromPoint(e.clientX,e.clientY);
+      if(e.type==="pointerup"&&t){
+        const col=t.closest(".col");
+        if(col)move(c,col.querySelector(".zone"));else if(t.closest("#pool"))move(c,pool);
+      }
+    }
+    drag=null;
+  };
+  c.onclick=e=>{
+    e.stopPropagation();
+    if(skip)return;
+    if(sel&&sel!==c&&c.parentNode!==pool){move(sel,c.parentNode);return}
+    const was=sel===c;
+    if(sel)sel.classList.remove("sel");
+    sel=was?null:c;
+    if(sel)c.classList.add("sel");
+  };
+  return c;
+}
+document.querySelectorAll(".col").forEach(col=>{
+  col.onclick=()=>{if(sel&&!skip)move(sel,col.querySelector(".zone"))};
+  col.onkeydown=e=>{if(e.target===col&&(e.key==="Enter"||e.key===" ")){e.preventDefault();col.onclick()}};
+});
+pool.onclick=()=>{if(sel&&!skip)move(sel,pool)};
+check.onclick=()=>{
+  let wrong=0;
+  zones.forEach((z,i)=>[...z.children].forEach(c=>{
+    const ok=+c.dataset.k===i;if(!ok)wrong++;
+    c.classList.remove("sel");c.classList.add(ok?"ok":"no");
+  }));
+  sel=null;
+  msg.innerHTML=curve(wrong?(wrong===1?"1 Wort ist":wrong+" Wörter sind")+" noch falsch. Verschiebe und prüfe noch einmal.":"Super! Alle Wörter sind richtig.");
+};
+function start(){
+  zones.forEach(z=>z.innerHTML="");pool.innerHTML="";
+  const all=[...kurz,...lang];
+  for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
+  all.forEach(w=>pool.append(makeCard(w)));
+  update();
+}
+$("#again").onclick=start;
+start();
+</script>
+</body>
+</html>
