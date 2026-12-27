@@ -8,7 +8,7 @@ Zu den Unterseiten:
 
 [Kurzer oder langer Selbstlaut 3](/KurzeroderlangerSelbstlaut3)
 
-[Kurzer oder langer Pilot 4](/Kurzeroderlanger Pilot4)
+[Kurzer oder langer Pilot 4](/KurzeroderlangerPilot4)
 
 [Laute sortieren 1](/Lautesortieren1)
 
