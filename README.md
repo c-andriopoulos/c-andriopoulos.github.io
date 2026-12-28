@@ -16,4 +16,9 @@ Zu den Unterseiten:
 
 [Zahlenhaus Zerlegung](/ZahlenhausZerlegung)
 
-[Punkt oder Strich?](/punkt_oder_strich)
+[Punkt oder Strich?](/punkt_oder_strich) https://github.com/Bingenberger/RSapps/commits?author=Bingenberger 
+
+[Einfach oder doppelt?](/b3_einfach_oder_doppelt) https://github.com/Bingenberger/RSapps/commits?author=Bingenberger 
+
+[Wortpaare](/b4_wortpaare) 
+https://github.com/Bingenberger/RSapps/commits?author=Bingenberger 
