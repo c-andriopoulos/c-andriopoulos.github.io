@@ -24,3 +24,9 @@ Zu den Unterseiten:
 https://github.com/Bingenberger/RSapps/commits?author=Bingenberger 
 
 [ck und tz](/b5_ck_tz) https://github.com/Bingenberger/RSapps/commits?author=Bingenberger 
+
+[i oder ie?](/b6_i_ie) https://github.com/Bingenberger/RSapps/commits?author=Bingenberger 
+
+[s oder ss oder ß?](/b7_s_ss_sz) https://github.com/Bingenberger/RSapps/commits?author=Bingenberger 
+
+[Doppelcheck](/b8_doppel_check) https://github.com/Bingenberger/RSapps/commits?author=Bingenberger 
