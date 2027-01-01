@@ -34,3 +34,5 @@ https://github.com/Bingenberger/RSapps/commits?author=Bingenberger
 [Nomen verlängern](/c2_auslaut_nomen) 
 
 [Verben verlängern](/c2_auslaut_verben) 
+
+[Adjektive verlängern](/c2_auslaut_adjektive) 
