@@ -32,3 +32,5 @@ https://github.com/Bingenberger/RSapps/commits?author=Bingenberger
 [Doppelcheck](/b8_doppel_check) https://github.com/Bingenberger/RSapps/commits?author=Bingenberger 
 
 [Nomen verlängern](/c2_auslaut_nomen) 
+
+[Verben verlängern](/c2_auslaut_verben) 
